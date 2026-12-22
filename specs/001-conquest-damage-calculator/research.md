@@ -44,6 +44,7 @@ Contrastadas directamente con el PDF oficial `Conquest_TLAoK-CORE-RULES-2026-POS
      - `Cover`: `-1` a *Volley* (ignorado por `Sureshot`).
      - `Loose Formation` (defensor): divide a la mitad `Barrage (X)` entrante (redondeando hacia arriba).
      - **Sin tiradas de moral**: Las heridas causadas por *Volley* **NO provocan *Morale Tests*** (p. 41), salvo regla especial explícita que las fuerce.
+     - **Arco de ataque en *Volley***: El selector `Front`/`Flank`/`Rear` permanece activo en *Volley* porque afecta a `Shield`/`Phalanx` (solo frente) y a `Opportunists` (re-roll de fallos contra flanco/retaguardia), pero **no** aplica penalizaciones de moral ni `Support`.
   8. **Tiradas de Defensa (*Defense Roll*, pp. 40, 46, 96–101)**:
      - Usa el mayor valor entre `Defense` efectiva (tras `Cleave`, `Brutal Impact`, `Armor Piercing`, `Hardened`, `Shield`, `Bastion`, `Phalanx`, `Linebreaker`, `Smite`) y `Evasion` efectiva.
      - `Flawless Strikes` / `Precise Shot`: no se puede usar `Defense` contra impactos con `1` natural (sí `Evasion`).
