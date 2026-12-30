@@ -19,11 +19,11 @@
 
 **Purpose**: Inicializar el proyecto React 19 + TypeScript + Vite + Vanilla CSS + Vitest + ESLint/Prettier conforme a la Constitución.
 
-- [ ] T001 Initialize `package.json`, `tsconfig.json`, and `vite.config.ts` with React 19, TypeScript (`strict`), Vite, Vitest, React Testing Library, `@testing-library/jest-dom`, `jsdom`, and `pdfjs-dist` (devDependency for offline catalog extraction) in repository root
-- [ ] T002 [P] Configure ESLint and Prettier in `eslint.config.js` and `.prettierrc` (with `npm.cmd` scripts `dev`, `build`, `preview`, `test`, `lint`, `format` in `package.json`)
-- [ ] T003 [P] Create HTML shell with Spanish metadata and semantic root in `index.html` and entry point in `src/main.tsx`
-- [ ] T004 Create global Vanilla CSS design system (tokens, color palette, typography with `tabular-nums`, reset, responsive 3-panel grid skeleton, button/input/badge base tokens, NO TailwindCSS) in `src/index.css`
-- [ ] T005 [P] Configure Vitest setup file (`@testing-library/jest-dom`) in `tests/setup.ts`
+- [X] T001 Initialize `package.json`, `tsconfig.json`, and `vite.config.ts` with React 19, TypeScript (`strict`), Vite, Vitest, React Testing Library, `@testing-library/jest-dom`, `jsdom`, and `pdfjs-dist` (devDependency for offline catalog extraction) in repository root
+- [X] T002 [P] Configure ESLint and Prettier in `eslint.config.js` and `.prettierrc` (with `npm.cmd` scripts `dev`, `build`, `preview`, `test`, `lint`, `format` in `package.json`)
+- [X] T003 [P] Create HTML shell with Spanish metadata and semantic root in `index.html` and entry point in `src/main.tsx`
+- [X] T004 Create global Vanilla CSS design system (tokens, color palette, typography with `tabular-nums`, reset, responsive 3-panel grid skeleton, button/input/badge base tokens, NO TailwindCSS) in `src/index.css`
+- [X] T005 [P] Configure Vitest setup file (`@testing-library/jest-dom`) in `tests/setup.ts`
 
 ---
 
@@ -33,15 +33,15 @@
 
 **⚠️ CRITICAL**: Ninguna historia de usuario puede comenzar hasta completar esta fase.
 
-- [ ] T006 [P] Define catalog types (`Faction`, `UnitClass`, `UnitStats`, `UnitRuleRef`, `UnitDefinition`, `SpecialRuleDefinition`, `RuleEffect`, `CatalogData`) in `src/types/catalog.ts`
-- [ ] T007 [P] Define simulation/state types (`ActiveUnitState`, `AttackType`, `AttackArc`, `ChargePhaseMode`, `CombatConfig`, `PhaseBreakdown`, `EffectiveStatsSummary`, `SimulationParticipant`, `SimulationInput`, `SimulationResult`) in `src/types/simulation.ts`
-- [ ] T008 Build offline extraction script `scripts/extract-catalog.mjs` to download the 11 official 2026 faction PDFs into a temp directory, extract all regiments and monsters (excluding `[Character]`s, officers, and upgrades), normalize stats and universal + faction special rules, and write `src/data/catalog.json` conforming to `specs/001-conquest-damage-calculator/contracts/catalog-schema.json`
-- [ ] T009 Run `node scripts/extract-catalog.mjs` and audit generated `src/data/catalog.json` (verify all 11 factions, regiments/monsters only, no missing stats, universal chapter 11 rules + faction combat rules flagged accurately with `affectsCombat`, and emit coverage report `specs/001-conquest-damage-calculator/catalog-coverage.md` classifying each faction rule as `automated`, `partial-manual`, or `non-combat`)
-- [ ] T010 [P] Implement safe catalog loader, `Map` indexing by id, and runtime structural validation (handling missing/malformed/empty JSON cleanly) in `src/data/loadCatalog.ts`
-- [ ] T011 [P] Implement `Rng` interface, `defaultRng`, and deterministic `mulberry32` `createSeededRng` in `src/engine/rng.ts`
-- [ ] T012 [P] Implement special rule stacking (`Rule (X)` max vs `Rule (+X)` additive per Core Rules 2026 p. 96) and initial rule registry structure in `src/engine/rulesRegistry.ts`
-- [ ] T013 [P] Create reusable accessible UI primitives `src/components/common/NumberStepper.tsx`, `src/components/common/StatusBanner.tsx`, and `src/components/Header/AppHeader.tsx` (with accompanying Vanilla CSS files)
-- [ ] T014 Write unit test validating `src/data/catalog.json` against `specs/001-conquest-damage-calculator/contracts/catalog-schema.json`, cross-references (`factionId`, `ruleId`), presence of all 11 factions, and malformed/empty JSON handling in `loadCatalog.ts` in `tests/unit/data/catalog.test.ts`
+- [X] T006 [P] Define catalog types (`Faction`, `UnitClass`, `UnitStats`, `UnitRuleRef`, `UnitDefinition`, `SpecialRuleDefinition`, `RuleEffect`, `CatalogData`) in `src/types/catalog.ts`
+- [X] T007 [P] Define simulation/state types (`ActiveUnitState`, `AttackType`, `AttackArc`, `ChargePhaseMode`, `CombatConfig`, `PhaseBreakdown`, `EffectiveStatsSummary`, `SimulationParticipant`, `SimulationInput`, `SimulationResult`) in `src/types/simulation.ts`
+- [X] T008 Build offline extraction script `scripts/extract-catalog.mjs` to download the 11 official 2026 faction PDFs into a temp directory, extract all regiments and monsters (excluding `[Character]`s, officers, and upgrades), normalize stats and universal + faction special rules, and write `src/data/catalog.json` conforming to `specs/001-conquest-damage-calculator/contracts/catalog-schema.json`
+- [X] T009 Run `node scripts/extract-catalog.mjs` and audit generated `src/data/catalog.json` (verify all 11 factions, regiments/monsters only, no missing stats, universal chapter 11 rules + faction combat rules flagged accurately with `affectsCombat`, and emit coverage report `specs/001-conquest-damage-calculator/catalog-coverage.md` classifying each faction rule as `automated`, `partial-manual`, or `non-combat`)
+- [X] T010 [P] Implement safe catalog loader, `Map` indexing by id, and runtime structural validation (handling missing/malformed/empty JSON cleanly) in `src/data/loadCatalog.ts`
+- [X] T011 [P] Implement `Rng` interface, `defaultRng`, and deterministic `mulberry32` `createSeededRng` in `src/engine/rng.ts`
+- [X] T012 [P] Implement special rule stacking (`Rule (X)` max vs `Rule (+X)` additive per Core Rules 2026 p. 96) and initial rule registry structure in `src/engine/rulesRegistry.ts`
+- [X] T013 [P] Create reusable accessible UI primitives `src/components/common/NumberStepper.tsx`, `src/components/common/StatusBanner.tsx`, and `src/components/Header/AppHeader.tsx` (with accompanying Vanilla CSS files)
+- [X] T014 Write unit test validating `src/data/catalog.json` against `specs/001-conquest-damage-calculator/contracts/catalog-schema.json`, cross-references (`factionId`, `ruleId`), presence of all 11 factions, and malformed/empty JSON handling in `loadCatalog.ts` in `tests/unit/data/catalog.test.ts`
 
 **Checkpoint**: Fundación y catálogo oficial `src/data/catalog.json` listos y validados.
 
@@ -55,19 +55,19 @@
 
 ### Tests for User Story 1
 
-- [ ] T015 [P] [US1] Write unit tests for base effective stat resolution (`Clash`, `Defense`, `Evasion`, `Resolve` stand-count bonus, Defense `0/0` exception) in `tests/unit/engine/resolveStats.test.ts`
-- [ ] T016 [P] [US1] Write unit tests for `runSimulation` mathematical expectation convergence (`SC-004`), `avgTotalWounds === avgAttackWounds + avgMoraleWounds` (`SC-005`), `0` stands edge case, and determinism with seeded RNG in `tests/unit/engine/simulate.test.ts`
-- [ ] T017 [P] [US1] Write unit tests for faction change clearing unit and default unit loading in `tests/unit/state/calculatorReducer.test.ts`
+- [X] T015 [P] [US1] Write unit tests for base effective stat resolution (`Clash`, `Defense`, `Evasion`, `Resolve` stand-count bonus, Defense `0/0` exception) in `tests/unit/engine/resolveStats.test.ts`
+- [X] T016 [P] [US1] Write unit tests for `runSimulation` mathematical expectation convergence (`SC-004`), `avgTotalWounds === avgAttackWounds + avgMoraleWounds` (`SC-005`), `0` stands edge case, and determinism with seeded RNG in `tests/unit/engine/simulate.test.ts`
+- [X] T017 [P] [US1] Write unit tests for faction change clearing unit and default unit loading in `tests/unit/state/calculatorReducer.test.ts`
 
 ### Implementation for User Story 1
 
-- [ ] T018 [P] [US1] Implement `resolveEffectiveStats` (base melee stats, Defense vs Evasion selection, Resolve bonus for 4–6 / 7–9 / 10+ stands per p. 60) in `src/engine/resolveStats.ts`
-- [ ] T019 [P] [US1] Implement base combat sequence (`rollAttackHits`, `rollDefenseSaves` with p. 40 exception that `1` does NOT auto-pass when `Defense=0` and `Evasion=0`, `rollMoraleTests`) in `src/engine/combatPhases.ts`
-- [ ] T020 [US1] Implement `runSimulation`, `validateSimulationInput`, `computeConfigSignature`, and barrel exports in `src/engine/simulate.ts` and `src/engine/index.ts` (depends on T018, T019)
-- [ ] T021 [P] [US1] Implement core calculator reducer (`SELECT_FACTION`, `SELECT_UNIT`, `SET_STAND_COUNT`, `SET_RESULT`, empty initial state) in `src/state/calculatorReducer.ts`
-- [ ] T022 [P] [US1] Create `src/components/UnitPanel/UnitSelector.tsx`, `src/components/UnitPanel/UnitPanel.tsx`, and `src/components/UnitPanel/UnitPanel.css` (faction filter → unit select → read-only summary + stand size selector, empty-faction message)
-- [ ] T023 [P] [US1] Create `src/components/ResultsPanel/ResultsPanel.tsx` and `src/components/ResultsPanel/ResultsPanel.css` displaying the 4 core average KPIs (`ataques con éxito medios`, `heridas por ataques medias`, `heridas por moral medias`, `heridas totales medias`) and empty/error states
-- [ ] T024 [US1] Assemble initial 3-panel MVP with explicit **Simular** button and JSON load error handling in `src/App.tsx` (depends on T020, T021, T022, T023)
+- [X] T018 [P] [US1] Implement `resolveEffectiveStats` (base melee stats, Defense vs Evasion selection, Resolve bonus for 4–6 / 7–9 / 10+ stands per p. 60) in `src/engine/resolveStats.ts`
+- [X] T019 [P] [US1] Implement base combat sequence (`rollAttackHits`, `rollDefenseSaves` with p. 40 exception that `1` does NOT auto-pass when `Defense=0` and `Evasion=0`, `rollMoraleTests`) in `src/engine/combatPhases.ts`
+- [X] T020 [US1] Implement `runSimulation`, `validateSimulationInput`, `computeConfigSignature`, and barrel exports in `src/engine/simulate.ts` and `src/engine/index.ts` (depends on T018, T019)
+- [X] T021 [P] [US1] Implement core calculator reducer (`SELECT_FACTION`, `SELECT_UNIT`, `SET_STAND_COUNT`, `SET_RESULT`, empty initial state) in `src/state/calculatorReducer.ts`
+- [X] T022 [P] [US1] Create `src/components/UnitPanel/UnitSelector.tsx`, `src/components/UnitPanel/UnitPanel.tsx`, and `src/components/UnitPanel/UnitPanel.css` (faction filter → unit select → read-only summary + stand size selector, empty-faction message)
+- [X] T023 [P] [US1] Create `src/components/ResultsPanel/ResultsPanel.tsx` and `src/components/ResultsPanel/ResultsPanel.css` displaying the 4 core average KPIs (`ataques con éxito medios`, `heridas por ataques medias`, `heridas por moral medias`, `heridas totales medias`) and empty/error states
+- [X] T024 [US1] Assemble initial 3-panel MVP with explicit **Simular** button and JSON load error handling in `src/App.tsx` (depends on T020, T021, T022, T023)
 
 **Checkpoint**: User Story 1 (MVP) completamente funcional y verificable de forma independiente.
 
@@ -81,17 +81,17 @@
 
 ### Tests for User Story 2
 
-- [ ] T025 [P] [US2] Write unit tests for `Impact Attacks` (all stands contribute, unaffected by `Inspired`/Clash-only rules, post-Impact defender stand count carried into `Clash` & `Resolve`), `Support Attacks` (lost on Flank/Rear unless `Iron Discipline`), `Volley` (`+1 Barrage` in Effective Range, Cover `-1`, zero Morale Tests per p. 41), and `Flank`/`Rear` morale behavior in `tests/unit/engine/combatPhases.test.ts`
-- [ ] T026 [P] [US2] Write comprehensive unit tests covering universal Chapter 11 combat rules (`Aimed Shot`, `Arcing Fire`, `Armor Piercing`, `Bastion`, `Brittle`, `Brutal Impact`, `Cleave`, `Counter-Attack`, `Dauntless`, `Deadly Blades`/`Shot`, `Deadshots`, `Dread`, `Fearless`/`Bravery`, `Fiend Hunter`, `Flawless Strikes`/`Precise Shot`, `Flurry`, `Fury`, `Glorious Charge`, `Hardened`, `Impact`, `Indomitable`, `Iron Discipline`, `Linebreaker`, `Loose Formation`, `Longshot`, `Oblivious`, `Opportunists`, `Parry`, `Phalanx`, `Rapid Volley`/`Relentless Blows`, `Shield`, `Shock`, `Smite`, `Support`, `Sureshot`, `Tenacious`, `Terrifying`, `Torrential Fire`, `Untouchable`) plus faction-specific combat rules from `catalog.json` in `tests/unit/engine/specialRules.test.ts`
-- [ ] T027 [US2] Extend `tests/unit/state/calculatorReducer.test.ts` to verify `Charge → Inspired` auto-check (and manual uncheck), stand clamping when attacker `standCount` shrinks, and `effectiveRangeStands <= clearShotStands <= standCount`
+- [X] T025 [P] [US2] Write unit tests for `Impact Attacks` (all stands contribute, unaffected by `Inspired`/Clash-only rules, post-Impact defender stand count carried into `Clash` & `Resolve`), `Support Attacks` (lost on Flank/Rear unless `Iron Discipline`), `Volley` (`+1 Barrage` in Effective Range, Cover `-1`, zero Morale Tests per p. 41), and `Flank`/`Rear` morale behavior in `tests/unit/engine/combatPhases.test.ts`
+- [X] T026 [P] [US2] Write comprehensive unit tests covering universal Chapter 11 combat rules (`Aimed Shot`, `Arcing Fire`, `Armor Piercing`, `Bastion`, `Brittle`, `Brutal Impact`, `Cleave`, `Counter-Attack`, `Dauntless`, `Deadly Blades`/`Shot`, `Deadshots`, `Dread`, `Fearless`/`Bravery`, `Fiend Hunter`, `Flawless Strikes`/`Precise Shot`, `Flurry`, `Fury`, `Glorious Charge`, `Hardened`, `Impact`, `Indomitable`, `Iron Discipline`, `Linebreaker`, `Loose Formation`, `Longshot`, `Oblivious`, `Opportunists`, `Parry`, `Phalanx`, `Rapid Volley`/`Relentless Blows`, `Shield`, `Shock`, `Smite`, `Support`, `Sureshot`, `Tenacious`, `Terrifying`, `Torrential Fire`, `Untouchable`) plus faction-specific combat rules from `catalog.json` in `tests/unit/engine/specialRules.test.ts`
+- [X] T027 [US2] Extend `tests/unit/state/calculatorReducer.test.ts` to verify `Charge → Inspired` auto-check (and manual uncheck), stand clamping when attacker `standCount` shrinks, and `effectiveRangeStands <= clearShotStands <= standCount`
 
 ### Implementation for User Story 2
 
-- [ ] T028 [US2] Implement full universal Chapter 11 and faction-specific combat rule handlers in `src/engine/rulesRegistry.ts` (including single re-roll enforcement, `Dread` vs `Dauntless`, `Clash 6+` → `Relentless Blows`, and `Inspired` overflow to re-roll `6`s at `5+`)
-- [ ] T029 [US2] Update `src/engine/resolveStats.ts` to incorporate `Inspired` (applied last, Clash only), `Aimed Shot`, `Cover`/`Sureshot`, `Flank`/`Rear`, `Shield`/`Bastion`/`Phalanx`/`Linebreaker`/`Smite`, `Cleave`/`Brutal Impact`/`Armor Piercing`/`Hardened`, `Terrifying`/`Fearless`, and `Broken` defender status
-- [ ] T030 [US2] Update `src/engine/combatPhases.ts` to resolve `Impact`, `Clash` (with `Support`), `Impact + Clash` sequential stand tracking, and `Volley` (`clearShotStands`, `effectiveRangeStands`, `Loose Formation`, `Torrential Fire`, `attackArc` affecting only `Shield`/`Phalanx`/`Opportunists`, no Morale Tests)
-- [ ] T031 [US2] Update `src/state/calculatorReducer.ts` with actions for `attackType`, `attackArc`, `engagedStands`, `supportStands`, `clearShotStands`, `effectiveRangeStands`, `cover`, `charged` (auto-setting `inspired = true` on `false → true`), `chargePhase`, `inspired`, `aimed`, and defender `broken`
-- [ ] T032 [US2] Create `src/components/CombatControls/CombatControlsBar.tsx` and `src/components/CombatControls/CombatControlsBar.css` disabling non-applicable controls per `attackType`, keeping `attackArc` active in `Volley` with brief helper text («En distancia solo afecta a *Shield*, *Phalanx* y *Opportunists*»), displaying charge phase selector when `charged` is active, and integrating into `src/App.tsx`
+- [X] T028 [US2] Implement full universal Chapter 11 and faction-specific combat rule handlers in `src/engine/rulesRegistry.ts` (including single re-roll enforcement, `Dread` vs `Dauntless`, `Clash 6+` → `Relentless Blows`, and `Inspired` overflow to re-roll `6`s at `5+`)
+- [X] T029 [US2] Update `src/engine/resolveStats.ts` to incorporate `Inspired` (applied last, Clash only), `Aimed Shot`, `Cover`/`Sureshot`, `Flank`/`Rear`, `Shield`/`Bastion`/`Phalanx`/`Linebreaker`/`Smite`, `Cleave`/`Brutal Impact`/`Armor Piercing`/`Hardened`, `Terrifying`/`Fearless`, and `Broken` defender status
+- [X] T030 [US2] Update `src/engine/combatPhases.ts` to resolve `Impact`, `Clash` (with `Support`), `Impact + Clash` sequential stand tracking, and `Volley` (`clearShotStands`, `effectiveRangeStands`, `Loose Formation`, `Torrential Fire`, `attackArc` affecting only `Shield`/`Phalanx`/`Opportunists`, no Morale Tests)
+- [X] T031 [US2] Update `src/state/calculatorReducer.ts` with actions for `attackType`, `attackArc`, `engagedStands`, `supportStands`, `clearShotStands`, `effectiveRangeStands`, `cover`, `charged` (auto-setting `inspired = true` on `false → true`), `chargePhase`, `inspired`, `aimed`, and defender `broken`
+- [X] T032 [US2] Create `src/components/CombatControls/CombatControlsBar.tsx` and `src/components/CombatControls/CombatControlsBar.css` disabling non-applicable controls per `attackType`, keeping `attackArc` active in `Volley` with brief helper text («En distancia solo afecta a *Shield*, *Phalanx* y *Opportunists*»), displaying charge phase selector when `charged` is active, and integrating into `src/App.tsx`
 
 **Checkpoint**: User Stories 1 y 2 completas; motor 100 % fiel a *Core Rules 2026 Post-Adepticon* y 11 facciones.
 
@@ -105,14 +105,14 @@
 
 ### Tests for User Story 3
 
-- [ ] T033 [P] [US3] Extend `tests/unit/state/calculatorReducer.test.ts` for stat overrides, adding/removing/updating parameterized special rules (`value`, `range`), duplicate rule prevention, and `isDirty` tracking
-- [ ] T034 [US3] Add integration test covering temporary stat editing, adding/removing rules, simulation impact, and zero persistence across unit reselection in `tests/integration/app.test.tsx`
+- [X] T033 [P] [US3] Extend `tests/unit/state/calculatorReducer.test.ts` for stat overrides, adding/removing/updating parameterized special rules (`value`, `range`), duplicate rule prevention, and `isDirty` tracking
+- [X] T034 [US3] Add integration test covering temporary stat editing, adding/removing rules, simulation impact, and zero persistence across unit reselection in `tests/integration/app.test.tsx`
 
 ### Implementation for User Story 3
 
-- [ ] T035 [P] [US3] Create `src/components/UnitPanel/StatsEditor.tsx` allowing bounded temporary editing of `M`, `V`, `C`, `A`, `W`, `R`, `D`, `E` with visual badge highlighting modified values compared to `baseUnit.stats` and helper note pointing to `SpecialRulesEditor` for `Impact (X)`
-- [ ] T036 [P] [US3] Create `src/components/UnitPanel/SpecialRulesEditor.tsx` displaying active rule chips (distinguishing combat vs non-combat informative rules), parameter editors (`X` and `range`), remove button, and searchable dropdown to add rules from `catalog.specialRules` (preventing duplicates)
-- [ ] T037 [US3] Wire `StatsEditor` and `SpecialRulesEditor` with reducer actions (`UPDATE_STAT`, `ADD_RULE`, `REMOVE_RULE`, `UPDATE_RULE_PARAM`) inside `src/components/UnitPanel/UnitPanel.tsx`
+- [X] T035 [P] [US3] Create `src/components/UnitPanel/StatsEditor.tsx` allowing bounded temporary editing of `M`, `V`, `C`, `A`, `W`, `R`, `D`, `E` with visual badge highlighting modified values compared to `baseUnit.stats` and helper note pointing to `SpecialRulesEditor` for `Impact (X)`
+- [X] T036 [P] [US3] Create `src/components/UnitPanel/SpecialRulesEditor.tsx` displaying active rule chips (distinguishing combat vs non-combat informative rules), parameter editors (`X` and `range`), remove button, and searchable dropdown to add rules from `catalog.specialRules` (preventing duplicates)
+- [X] T037 [US3] Wire `StatsEditor` and `SpecialRulesEditor` with reducer actions (`UPDATE_STAT`, `ADD_RULE`, `REMOVE_RULE`, `UPDATE_RULE_PARAM`) inside `src/components/UnitPanel/UnitPanel.tsx`
 
 **Checkpoint**: Edición temporal no persistente de estadísticas y reglas especiales lista y probada.
 
@@ -126,14 +126,14 @@
 
 ### Tests for User Story 4
 
-- [ ] T038 [P] [US4] Add unit tests in `tests/unit/engine/simulate.test.ts` verifying `iterations` validation (`1..500000`), `impactBreakdown` / `clashBreakdown` presence only in `impact_and_clash`, `avgStandsDestroyed`, `wipeoutProbability`, and `computeConfigSignature` change detection
-- [ ] T039 [US4] Add integration tests for invalid iterations blocking simulation, stale results banner appearing on any edit and clearing on re-simulate, effective stats / wipeout display, and UI error states for catalog load failure and empty-faction selector (`FR-022`) in `tests/integration/app.test.tsx`
+- [X] T038 [P] [US4] Add unit tests in `tests/unit/engine/simulate.test.ts` verifying `iterations` validation (`1..500000`), `impactBreakdown` / `clashBreakdown` presence only in `impact_and_clash`, `avgStandsDestroyed`, `wipeoutProbability`, and `computeConfigSignature` change detection
+- [X] T039 [US4] Add integration tests for invalid iterations blocking simulation, stale results banner appearing on any edit and clearing on re-simulate, effective stats / wipeout display, and UI error states for catalog load failure and empty-faction selector (`FR-022`) in `tests/integration/app.test.tsx`
 
 ### Implementation for User Story 4
 
-- [ ] T040 [US4] Implement iterations input validation (`1..500000`, default `10000`) and clear inline error feedback in `src/components/CombatControls/CombatControlsBar.tsx` and `src/App.tsx`
-- [ ] T041 [US4] Enhance `src/components/ResultsPanel/ResultsPanel.tsx` and `src/components/ResultsPanel/ResultsPanel.css` with stale-results visual state (`isStale` via `configSignature`), `Impact` vs `Clash` breakdown table/cards when combined charge mode is active, compact `EffectiveStatsSummary` strip, average stands destroyed, and `%` wipeout probability (2-decimal formatting with `tabular-nums`)
-- [ ] T042 [US4] Ensure `src/engine/simulate.ts` executes `10000` iterations in well under `1000 ms` (`SC-002`) and avoids allocating per-iteration objects inside hot loops
+- [X] T040 [US4] Implement iterations input validation (`1..500000`, default `10000`) and clear inline error feedback in `src/components/CombatControls/CombatControlsBar.tsx` and `src/App.tsx`
+- [X] T041 [US4] Enhance `src/components/ResultsPanel/ResultsPanel.tsx` and `src/components/ResultsPanel/ResultsPanel.css` with stale-results visual state (`isStale` via `configSignature`), `Impact` vs `Clash` breakdown table/cards when combined charge mode is active, compact `EffectiveStatsSummary` strip, average stands destroyed, and `%` wipeout probability (2-decimal formatting with `tabular-nums`)
+- [X] T042 [US4] Ensure `src/engine/simulate.ts` executes `10000` iterations in well under `1000 ms` (`SC-002`) and avoids allocating per-iteration objects inside hot loops
 
 **Checkpoint**: Panel de resultados completo, validado e informativo con indicador de vigencia.
 
@@ -147,13 +147,13 @@
 
 ### Tests for User Story 5
 
-- [ ] T043 [P] [US5] Add unit and integration tests for per-panel `RESET_UNIT` action verifying only the targeted panel reverts to `baseUnit` stats and rules in `tests/unit/state/calculatorReducer.test.ts` and `tests/integration/app.test.tsx`
+- [X] T043 [P] [US5] Add unit and integration tests for per-panel `RESET_UNIT` action verifying only the targeted panel reverts to `baseUnit` stats and rules in `tests/unit/state/calculatorReducer.test.ts` and `tests/integration/app.test.tsx`
 
 ### Implementation for User Story 5
 
-- [ ] T044 [US5] Add `RESET_UNIT` reducer action and "Restaurar original" button (enabled only when `isDirty`) in `src/state/calculatorReducer.ts` and `src/components/UnitPanel/UnitPanel.tsx`
-- [ ] T045 [US5] Refine responsive CSS Grid layout (`attacker defender` / `results` on `>= 1024px`, stacked cleanly below `1024px` down to `360px` with zero horizontal overflow) and curated dark tabletop aesthetic (gradients, focus rings, hover micro-animations, `prefers-reduced-motion`) across `src/index.css`, `src/components/UnitPanel/UnitPanel.css`, `src/components/CombatControls/CombatControlsBar.css`, and `src/components/ResultsPanel/ResultsPanel.css`
-- [ ] T046 [US5] Add accessibility polish (`aria-label`, `aria-live="polite"` on simulation results, associated `<label htmlFor>`, keyboard navigation order, high contrast checks) across all interactive components
+- [X] T044 [US5] Add `RESET_UNIT` reducer action and "Restaurar original" button (enabled only when `isDirty`) in `src/state/calculatorReducer.ts` and `src/components/UnitPanel/UnitPanel.tsx`
+- [X] T045 [US5] Refine responsive CSS Grid layout (`attacker defender` / `results` on `>= 1024px`, stacked cleanly below `1024px` down to `360px` with zero horizontal overflow) and curated dark tabletop aesthetic (gradients, focus rings, hover micro-animations, `prefers-reduced-motion`) across `src/index.css`, `src/components/UnitPanel/UnitPanel.css`, `src/components/CombatControls/CombatControlsBar.css`, and `src/components/ResultsPanel/ResultsPanel.css`
+- [X] T046 [US5] Add accessibility polish (`aria-label`, `aria-live="polite"` on simulation results, associated `<label htmlFor>`, keyboard navigation order, high contrast checks) across all interactive components
 
 **Checkpoint**: Todas las historias de usuario (`US1`–`US5`) completas, responsive y accesibles.
 
@@ -163,10 +163,10 @@
 
 **Purpose**: Verificación integral de build, lint, tests, rendimiento, cobertura del catálogo JSON y documentación de arranque local.
 
-- [ ] T047 [P] Create concise `README.md` with local run instructions (including `npm.cmd` note for Windows PowerShell), rules source attribution (2026 Post-Adepticon + 11 faction PDFs), and link to `specs/001-conquest-damage-calculator/quickstart.md`
-- [ ] T048 Run full verification suite (`npm.cmd run lint`, `npm.cmd run test`, `npm.cmd run build`) and fix any reported warnings, type errors, or lint issues
-- [ ] T049 Measure and record 10,000-iteration and 100,000-iteration execution time benchmark in `tests/unit/engine/simulate.test.ts` confirming `SC-002` (`< 1000 ms` for 10,000 iterations)
-- [ ] T050 Audit `src/data/catalog.json` coverage summary against `specs/001-conquest-damage-calculator/catalog-coverage.md` (total factions = 11, unit counts per faction, clear descriptions for `non-combat`/`partial-manual` faction rules) and confirm `quickstart.md` manual validation flows
+- [X] T047 [P] Create concise `README.md` with local run instructions (including `npm.cmd` note for Windows PowerShell), rules source attribution (2026 Post-Adepticon + 11 faction PDFs), and link to `specs/001-conquest-damage-calculator/quickstart.md`
+- [X] T048 Run full verification suite (`npm.cmd run lint`, `npm.cmd run test`, `npm.cmd run build`) and fix any reported warnings, type errors, or lint issues
+- [X] T049 Measure and record 10,000-iteration and 100,000-iteration execution time benchmark in `tests/unit/engine/simulate.test.ts` confirming `SC-002` (`< 1000 ms` for 10,000 iterations)
+- [X] T050 Audit `src/data/catalog.json` coverage summary against `specs/001-conquest-damage-calculator/catalog-coverage.md` (total factions = 11, unit counts per faction, clear descriptions for `non-combat`/`partial-manual` faction rules) and confirm `quickstart.md` manual validation flows
 
 ---
 
