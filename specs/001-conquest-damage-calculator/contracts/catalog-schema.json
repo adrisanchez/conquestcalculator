@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conquest-calculator.local/schemas/catalog.schema.json",
+  "title": "Conquest TLAoK 2026 Catalog",
+  "type": "object",
+  "required": ["schemaVersion", "rulesVersion", "generatedAt", "factions", "specialRules", "units"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "string", "minLength": 1 },
+    "rulesVersion": { "type": "string", "minLength": 1 },
+    "generatedAt": { "type": "string", "minLength": 1 },
+    "factions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/faction" }
+    },
+    "specialRules": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/specialRule" }
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/unit" }
+    }
+  },
+  "$defs": {
+    "faction": {
+      "type": "object",
+      "required": ["id", "name", "sourcePdf"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "accentColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "sourcePdf": { "type": "string", "minLength": 1 }
+      }
+    },
+    "unitStats": {
+      "type": "object",
+      "required": ["march", "volley", "clash", "attacks", "wounds", "resolve", "defense", "evasion"],
+      "additionalProperties": false,
+      "properties": {
+        "march": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "volley": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "clash": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "attacks": { "type": "integer", "minimum": 0, "maximum": 40 },
+        "wounds": { "type": "integer", "minimum": 1, "maximum": 60 },
+        "resolve": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "defense": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "evasion": { "type": "integer", "minimum": 0, "maximum": 6 }
+      }
+    },
+    "unitRuleRef": {
+      "type": "object",
+      "required": ["ruleId"],
+      "additionalProperties": false,
+      "properties": {
+        "ruleId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "value": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "range": { "type": "integer", "minimum": 1, "maximum": 60 }
+      }
+    },
+    "specialRule": {
+      "type": "object",
+      "required": ["id", "name", "scope", "category", "parameterized", "affectsCombat", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "labelEs": { "type": "string" },
+        "scope": { "type": "string", "enum": ["universal", "faction"] },
+        "factionId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "category": {
+          "type": "string",
+          "enum": ["offense", "defense", "morale", "ranged", "melee", "impact", "general"]
+        },
+        "parameterized": { "type": "boolean" },
+        "hasRange": { "type": "boolean" },
+        "affectsCombat": { "type": "boolean" },
+        "description": { "type": "string", "minLength": 1 },
+        "handlerKey": { "type": "string" },
+        "effects": {
+          "type": "array",
+          "items": { "type": "object" }
+        }
+      }
+    },
+    "unit": {
+      "type": "object",
+      "required": ["id", "factionId", "name", "unitClass", "category", "modelsPerStand", "size", "stats", "specialRules"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "factionId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "unitClass": {
+          "type": "string",
+          "enum": ["infantry", "cavalry", "brute", "monster", "chariot"]
+        },
+        "category": { "type": "string", "enum": ["regiment", "monster"] },
+        "modelsPerStand": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "size": {
+          "type": "object",
+          "required": ["min", "default"],
+          "additionalProperties": false,
+          "properties": {
+            "min": { "type": "integer", "minimum": 1 },
+            "default": { "type": "integer", "minimum": 1 },
+            "max": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "stats": { "$ref": "#/$defs/unitStats" },
+        "specialRules": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/unitRuleRef" }
+        },
+        "points": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "base": { "type": "integer", "minimum": 0 },
+            "perStand": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

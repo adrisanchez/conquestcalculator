@@ -1,50 +1,51 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- Sync Impact Report
+- Version change: 1.0.0
+- Modified principles:
+  - PRINCIPLE_1_NAME -> Component-Driven Architecture
+  - PRINCIPLE_2_NAME -> State Management
+  - PRINCIPLE_3_NAME -> Responsive & Premium Aesthetics
+  - PRINCIPLE_4_NAME -> Testing Requirements
+  - PRINCIPLE_5_NAME -> Code Quality & Consistency
+- Added sections: Minimum Technology Stack, Development Workflow
+- Removed sections: None
+- Templates requiring updates: ✅ None (Initial Setup)
+-->
+# Conquest Calculator Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Component-Driven Architecture
+The application MUST be built using a strict component-driven architecture. Components MUST be focused, reusable, and maintainable. Large components MUST be broken down into smaller, independently testable sub-components. Separation of concerns between UI logic and business logic is mandatory.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. State Management
+State MUST be kept as local as possible. Global state SHOULD only be used when state needs to be accessed by multiple independent components across the application. Predictable state changes are required to ensure ease of debugging and testing.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Responsive & Premium Aesthetics
+The application MUST be fully responsive and provide a premium user experience across all device sizes. Visual excellence is a priority; use modern web design practices, curated color palettes, smooth gradients, and micro-animations to enhance user engagement. Ad-hoc utility classes MUST be avoided in favor of predefined design system tokens.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Testing Requirements
+Critical business logic and core components MUST have adequate test coverage. Unit tests are required for utilities, custom hooks, and complex state logic. Integration tests are required for critical user flows and component interactions.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Code Quality & Consistency
+Code MUST be clean, readable, and well-documented. Linter rules MUST be respected. Code formatters (like Prettier) MUST be used to ensure consistent styling. Naming conventions MUST be clear and descriptive.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Minimum Technology Stack
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- **Core Framework**: React.js.
+- **Styling**: Vanilla CSS. TailwindCSS is explicitly prohibited unless actively requested. A core design system with all tokens and utilities MUST be established initially in `index.css`.
+- **Build Tool**: Vite (for SPA) or Next.js (if server-side rendering/static generation is required).
+- **Language**: JavaScript (ES6+) or TypeScript (preferred for type safety).
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+1. **Plan and Understand**: Fully understand the requirements and draw inspiration for modern, dynamic designs. Outline the necessary features.
+2. **Build the Foundation**: Start by creating/modifying the central CSS file. Implement the core design system.
+3. **Create Components**: Build necessary components using the predefined styles.
+4. **Assemble Pages**: Incorporate the design and components into the main application. Ensure proper routing and responsive layouts.
+5. **Polish and Optimize**: Review the overall user experience. Add micro-animations and smooth transitions. Ensure fast performance and SEO best practices (Title tags, Semantic HTML, etc.).
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This Constitution supersedes all other practices for the project. All Pull Requests and code reviews MUST verify compliance with these core principles and aesthetic guidelines. Any amendments to this Constitution require documentation, justification, and approval.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-05-08 | **Last Amended**: 2026-05-08

@@ -1,0 +1,69 @@
+.number-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-inset);
+  overflow: hidden;
+  width: 100%;
+  min-height: 2.3rem;
+}
+
+.number-stepper:hover:not(.number-stepper--disabled) {
+  border-color: rgba(212, 173, 85, 0.55);
+}
+
+.number-stepper--disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.number-stepper--error {
+  border-color: var(--status-danger);
+}
+
+.number-stepper__btn {
+  width: 2rem;
+  border: 0;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.number-stepper__btn:hover:not(:disabled) {
+  background: rgba(212, 173, 85, 0.22);
+  color: var(--accent-gold-strong);
+}
+
+.number-stepper__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.number-stepper__input {
+  width: 100%;
+  min-width: 2.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: center;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  padding: 0 var(--space-1);
+  -moz-appearance: textfield;
+}
+
+.number-stepper__input::-webkit-outer-spin-button,
+.number-stepper__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.number-stepper__input:focus {
+  outline: none;
+}
+

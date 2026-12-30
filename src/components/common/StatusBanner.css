@@ -1,0 +1,50 @@
+.status-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.status-banner--error {
+  background: var(--status-danger-soft);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+.status-banner--warning {
+  background: var(--status-warning-soft);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.status-banner--info {
+  background: var(--accent-defender-soft);
+  border-color: var(--accent-defender-border);
+  color: #bfdbfe;
+}
+
+.status-banner--success {
+  background: var(--status-success-soft);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #a7f3d0;
+}
+
+.status-banner__icon {
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+.status-banner__content {
+  min-width: 0;
+}
+
+.status-banner__title {
+  font-weight: 700;
+  margin-bottom: 0.1rem;
+}
+
